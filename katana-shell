@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Run from any Katana project directory: ~/workspace/katana-devenv/katana-shell
+
+export KATANA_PROJECT_ROOT="$PWD"
+export KATANA_BACKUP_URL="${KATANA_BACKUP_URL:-https://file.katanapim.com/dev/savannah_katanapim.bak}"
+export KATANA_BACKUP_SHA256="${KATANA_BACKUP_SHA256:-0ngjx8hjg2dididby4i40yz60qmcmsxcrwf0yk3gnh7cpxiy6clx}"
+
+cd "$(dirname "$0")"
+exec devenv shell "$@"
