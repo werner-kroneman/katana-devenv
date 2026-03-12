@@ -55,6 +55,12 @@ in
   enterShell = ''
     ${lib.optionalString hasProjectRoot ''
       mkdir -p "${projectRoot}/Presentation/Katana.Web/local_data"
+
+      # Apply devenv patches (allows env vars to override appsettings.json, adds .gitignore entries)
+      if git -C "${projectRoot}" apply --check "${scriptsDir}/patches/env-vars-config.patch" 2>/dev/null; then
+        git -C "${projectRoot}" apply "${scriptsDir}/patches/env-vars-config.patch"
+        echo "Applied env-vars-config.patch"
+      fi
     ''}
     export PATH="${scriptsDir}/scripts:$PATH"
   '';

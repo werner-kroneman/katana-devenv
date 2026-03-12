@@ -1,0 +1,44 @@
+diff --git a/Presentation/Katana.Presentation/DI/ConfigureAppsettingsFilesHelper.cs b/Presentation/Katana.Presentation/DI/ConfigureAppsettingsFilesHelper.cs
+index 52a8e341d9..aab5623d45 100644
+--- a/Presentation/Katana.Presentation/DI/ConfigureAppsettingsFilesHelper.cs
++++ b/Presentation/Katana.Presentation/DI/ConfigureAppsettingsFilesHelper.cs
+@@ -38,5 +38,9 @@ public class ConfigureAppsettingsFilesHelper
+                 configurationBuilder.AddJsonFile(file.FullName, optional: false, reloadOnChange: reloadOnChange);
+             }
+         }
++
++        // Environment variables win over all file-based config (appsettings.json, user-secrets).
++        // This lets integration tests inject connection strings and paths without mutating global state.
++        configurationBuilder.AddEnvironmentVariables();
+     }
+ }
+\ No newline at end of file
+diff --git a/Tests/Katana.Tests.Shared/DI/FileSystemHelper.cs b/Tests/Katana.Tests.Shared/DI/FileSystemHelper.cs
+index c3f0b7b773..357500e51e 100644
+--- a/Tests/Katana.Tests.Shared/DI/FileSystemHelper.cs
++++ b/Tests/Katana.Tests.Shared/DI/FileSystemHelper.cs
+@@ -19,6 +19,7 @@ public static class FileSystemHelper
+     {
+         var configuration = new ConfigurationBuilder()
+             .AddJsonFile("appsettings.json", optional: false)
++            .AddEnvironmentVariables()
+             .Build();
+
+         var appSettings = configuration
+diff --git a/.gitignore b/.gitignore
+--- a/.gitignore
++++ b/.gitignore
+@@ -67,3 +67,12 @@ Presentation/Katana.Web/secrets.json
+
+ # Development secrets
+ **/secrets.json
++
++# Devenv / Nix
++.devenv/
++.devenv.flake.nix
++.direnv/
++.envrc
++Presentation/Katana.Web/local_data/
++
++# Claude Code
++CLAUDE.md
